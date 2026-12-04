@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+[ -d /run/systemd/system ] && systemctl daemon-reload || true
+# Data in /var/lib/itvr-assets is never deleted automatically.
+exit 0

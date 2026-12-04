@@ -1,0 +1,5 @@
+#!/bin/sh
+# Admin recovery tools. Run as root:  itvr-assets-manage reset-password <username>
+#   commands: reset-password <user> | unlock <user> | backup | restore <file> [--yes]
+[ "$(id -u)" -eq 0 ] || { echo "Run as root (sudo itvr-assets-manage ...)"; exit 1; }
+exec runuser -u itvr-assets -- env DATA_DIR=/var/lib/itvr-assets /opt/itvr-assets/itvr-assets "$@"

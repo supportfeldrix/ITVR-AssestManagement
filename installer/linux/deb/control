@@ -1,0 +1,10 @@
+Package: itvr-assets
+Version: @VERSION@
+Architecture: amd64
+Maintainer: ITVR Technology <info@itvrtechnology.co.za>
+Section: web
+Priority: optional
+Homepage: https://itvrtechnology.co.za
+Description: ITVR Asset Management - IT asset register
+ Self-hosted IT asset management application.
+ Installs as a systemd service. No Python needed.

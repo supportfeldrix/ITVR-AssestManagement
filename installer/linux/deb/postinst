@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+getent group itvr-assets >/dev/null || groupadd --system itvr-assets
+getent passwd itvr-assets >/dev/null || useradd --system --gid itvr-assets --home-dir /var/lib/itvr-assets --shell /usr/sbin/nologin itvr-assets
+install -d -m 700 -o itvr-assets -g itvr-assets /var/lib/itvr-assets
+if [ -d /run/systemd/system ]; then
+  systemctl daemon-reload
+  if [ "$1" = configure ] && [ -z "$2" ]; then
+    systemctl enable --now itvr-assets.service || true
+  else
+    systemctl try-restart itvr-assets.service || true
+  fi
+fi
+exit 0

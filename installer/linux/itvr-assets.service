@@ -1,0 +1,23 @@
+[Unit]
+Description=ITVR Asset Management (IT asset register)
+After=network.target
+
+[Service]
+Type=simple
+User=itvr-assets
+Group=itvr-assets
+Environment=DATA_DIR=/var/lib/itvr-assets
+EnvironmentFile=-/etc/itvr-assets/itvr-assets.conf
+ExecStart=/opt/itvr-assets/itvr-assets
+Restart=on-failure
+RestartSec=5
+StateDirectory=itvr-assets
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/itvr-assets
+
+[Install]
+WantedBy=multi-user.target

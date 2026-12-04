@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Management</title>
+<link rel="icon" href="/api/branding/logo">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="login-view" class="login-split" hidden>
+  <section class="login-hero" aria-label="Welcome">
+    <div class="hero-inner">
+      <div class="logo-tile"><img id="hero-logo" alt="" src="/api/branding/logo"></div>
+      <h1 id="hero-name">Your Company</h1>
+      <p id="hero-tagline" class="hero-sub">IT Asset Management</p>
+      <ul class="hero-list">
+        <li>One register for laptops, servers, phones and more</li>
+        <li>See who has what, with a full history</li>
+        <li>Warranty and end-of-life dates at a glance</li>
+        <li>Import and export with CSV</li>
+      </ul>
+    </div>
+  </section>
+  <section class="login-panel">
+    <form id="login-form" class="login-box">
+      <h2>Sign in to your account</h2>
+      <p class="muted">Enter your credentials to continue</p>
+      <div id="lg-notice" class="notice" role="status" hidden></div>
+      <label for="lg-user">Username</label>
+      <input id="lg-user" autocomplete="username" placeholder="Enter username" required>
+      <label for="lg-pass">Password</label>
+      <input id="lg-pass" type="password" autocomplete="current-password" placeholder="Enter password" required>
+      <div id="lg-error" class="error" role="alert"></div>
+      <button class="btn primary wide" type="submit">Sign in</button>
+      <p class="legal"><strong>AUTHORIZED USE ONLY.</strong> This system is for authorised users. Unauthorised access is prohibited. All activity is monitored and logged for security purposes.</p>
+      <p id="lg-footer" class="footer-note"></p>
+    </form>
+  </section>
+</div>
+
+<div id="app-view" hidden>
+  <header class="topbar">
+    <img id="top-logo" class="top-logo" alt="" src="/api/branding/logo">
+    <strong id="top-name">Assets</strong>
+    <nav id="nav" aria-label="Main"></nav>
+    <span class="spacer"></span>
+    <span id="who" class="muted"></span>
+    <button id="btn-pw" class="btn small">Password</button>
+    <button id="btn-logout" class="btn small">Sign out</button>
+  </header>
+  <main id="main"></main>
+</div>
+
+<dialog id="pw-dialog" aria-labelledby="pw-title">
+  <form id="pw-form">
+    <h3 id="pw-title">Change password</h3>
+    <p id="pw-intro" class="muted" hidden>An administrator issued you a temporary password. Choose your own to continue.</p>
+    <label for="pw-cur">Current password</label>
+    <input id="pw-cur" type="password" autocomplete="current-password" required>
+    <label for="pw-new">New password</label>
+    <input id="pw-new" type="password" autocomplete="new-password" required>
+    <small class="muted">At least 10 characters, with a letter and a number.</small>
+    <label for="pw-conf">Confirm new password</label>
+    <input id="pw-conf" type="password" autocomplete="new-password" required>
+    <div id="pw-err" class="error" role="alert"></div>
+    <div class="dialog-actions"><button type="button" id="pw-cancel" class="btn">Cancel</button><button type="submit" class="btn primary">Save password</button></div>
+  </form>
+</dialog>
+<dialog id="info-dialog" aria-labelledby="info-title">
+  <form method="dialog">
+    <h3 id="info-title"></h3>
+    <p id="info-body" class="muted"></p>
+    <input id="info-value" readonly aria-label="Value">
+    <div class="dialog-actions"><button class="btn primary">Done</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

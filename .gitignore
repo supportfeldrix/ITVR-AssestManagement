@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+assets.db
+secret.key
+backups/
+certs/
+.DS_Store
+build/
+dist/
